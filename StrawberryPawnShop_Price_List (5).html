@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strawberry Price List</title>
+
+<style>
+:root {
+    --accent: #00f0ff;
+    --bg: #0a0a0f;
+    --card: #11111a;
+    --text: #e6e6eb;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at top, #111122, #050507);
+    color: var(--text);
+    padding: 20px;
+    text-align: center;
+}
+
+h2#logo {
+    font-size: 42px;
+    font-weight: 700;
+}
+h2#logo span {
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+}
+
+.total {
+    font-size: 20px;
+    margin: 15px 0;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: 0 0 15px rgba(0,240,255,0.2);
+}
+
+button {
+    padding: 12px 25px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+}
+button:hover {
+    background: var(--accent);
+    color: black;
+}
+
+#searchBar {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: #0d0d14;
+    color: white;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tab {
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #111;
+    border: 1px solid #333;
+}
+.tab.active {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+}
+th {
+    background: #0f0f18;
+    color: var(--accent);
+}
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #1f1f2a;
+}
+input[type="number"] {
+    width: 70px;
+    background: #0d0d14;
+    color: white;
+}
+
+@keyframes pulseGlow {
+    0% {
+        text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        text-shadow: 0 0 20px var(--accent), 0 0 40px var(--accent);
+        transform: scale(1.1);
+        opacity: 0.85;
+    }
+    100% {
+        text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent);
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+h2#logo span {
+    display: inline-block;
+    animation: pulseGlow 1.5s infinite ease-in-out;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 id="logo"><span>S</span>trawberry</h2>
+<h1>Strawberry PawnShop Price List</h1>
+
+<div class="total" id="totalPrices">
+Total Buying Price: $0 <br>
+Total Selling Price: $0
+</div>
+
+<button onclick="calculatePrices()">Calculate</button>
+<input type="text" id="searchBar" placeholder="Search..." onkeyup="searchItems()">
+
+<div class="tabs">
+<div class="tab active" onclick="switchTab('normal', this)">Normal</div>
+<div class="tab" onclick="switchTab('metal', this)">Metal</div>
+<div class="tab" onclick="switchTab('heist', this)">Heist</div>
+</div>
+
+<!-- Normal Items Tab -->
+    <div id="normal" class="tab-content active">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Buying Price</th>
+                    <th>Selling Price</th>
+                </tr>
+            </thead>
+            <tbody id="normalItems">
+
+                <tr>
+                    <td>10K Gold Chain</td>
+                    <td><input type="number" name="10K Gold Chain" min="0" value="0"></td>
+                    <td>$2,800.00</td>
+                    <td>$3,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Asylum Prime Necklace</td>
+                    <td><input type="number" name="Asylum Prime Necklace" min="0" value="0"></td>
+                    <td>$5,350.00</td>
+                    <td>$6,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Asylum Gold Necklace</td>
+                    <td><input type="number" name="Asylum Gold Necklace" min="0" value="0"></td>
+                    <td>$4,650.00</td>
+                    <td>$5,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Asylum Golden Egg</td>
+                    <td><input type="number" name="Asylum Golden Egg" min="0" value="0"></td>
+                    <td>$82,500.00</td>
+                    <td>$100,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Asylum Prime Egg</td>
+                    <td><input type="number" name="Asylum Prime Egg" min="0" value="0"></td>
+                    <td>$125,000.00</td>
+                    <td>$150,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ballers Egg</td>
+                    <td><input type="number" name="Ballers Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Boerboel Egg</td>
+                    <td><input type="number" name="Boerboel Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Boertjies Egg</td>
+                    <td><input type="number" name="Boertjies Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Cartel Egg</td>
+                    <td><input type="number" name="Cartel Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Deluxe Treasure Map</td>
+                    <td><input type="number" name="Deluxe Treasure Map" min="0" value="0"></td>
+                    <td>$765.00</td>
+                    <td>$900.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond</td>
+                    <td><input type="number" name="Diamond" min="0" value="0"></td>
+                    <td>$500.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond Ring</td>
+                    <td><input type="number" name="Diamond Ring" min="0" value="0"></td>
+                    <td>$765.00</td>
+                    <td>$900.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond Bar</td>
+                    <td><input type="number" name="Diamond Bar" min="0" value="0"></td>
+                    <td>$1,700.00</td>
+                    <td>$2,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond Earrings</td>
+                    <td><input type="number" name="Diamond Earrings" min="0" value="0"></td>
+                    <td>$765.00</td>
+                    <td>$900.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond Necklace</td>
+                    <td><input type="number" name="Diamond Necklace" min="0" value="0"></td>
+                    <td>$1,275.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Diamond Ring Silver</td>
+                    <td><input type="number" name="Diamond Ring Silver" min="0" value="0"></td>
+                    <td>$765.00</td>
+                    <td>$900.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Dino Egg</td>
+                    <td><input type="number" name="Dino Egg" min="0" value="0"></td>
+                    <td>$12,500.00</td>
+                    <td>$15,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Dragon Ring</td>
+                    <td><input type="number" name="Dragon Ring" min="0" value="0"></td>
+                    <td>$1,360.00</td>
+                    <td>$1,600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Emerald</td>
+                    <td><input type="number" name="Emerald" min="0" value="0"></td>
+                    <td>$300.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Emerald Earrings</td>
+                    <td><input type="number" name="Emerald Earrings" min="0" value="0"></td>
+                    <td>$680.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Emerald Necklace</td>
+                    <td><input type="number" name="Emerald Necklace" min="0" value="0"></td>
+                    <td>$1,020.00</td>
+                    <td>$1,200.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Emerald Ring</td>
+                    <td><input type="number" name="Emerald Ring" min="0" value="0"></td>
+                    <td>$680.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Gold Bar</td>
+                    <td><input type="number" name="Gold Bar" min="0" value="0"></td>
+                    <td>$1,450.00</td>
+                    <td>$1,750.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Gold Ingot</td>
+                    <td><input type="number" name="Gold Ingot" min="0" value="0"></td>
+                    <td>$300.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Gold Ring</td>
+                    <td><input type="number" name="Gold Ring" min="0" value="0"></td>
+                    <td>$425.00</td>
+                    <td>$500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Golden Chain</td>
+                    <td><input type="number" name="Golden Chain" min="0" value="0"></td>
+                    <td>$500.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Golden Earrings</td>
+                    <td><input type="number" name="Golden Earrings" min="0" value="0"></td>
+                    <td>$340.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Golden Pogo</td>
+                    <td><input type="number" name="Golden Pogo" min="0" value="0"></td>
+                    <td>$62,500.00</td>
+                    <td>$75,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Golden Watch</td>
+                    <td><input type="number" name="Golden Watch" min="0" value="0"></td>
+                    <td>$340.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>GSF Egg</td>
+                    <td><input type="number" name="GSF Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Heavy Armor</td>
+                    <td><input type="number" name="Heavy Armor" min="0" value="0"></td>
+                    <td>$210.00</td>
+                    <td>$250.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Laptop</td>
+                    <td><input type="number" name="Laptop" min="0" value="0"></td>
+                    <td>$450.00</td>
+                    <td>$550.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Lost Egg</td>
+                    <td><input type="number" name="Lost Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Mafia Egg</td>
+                    <td><input type="number" name="Mafia Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Marabunta Egg</td>
+                    <td><input type="number" name="Marabunta Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Premium Treasure Map</td>
+                    <td><input type="number" name="Premium Treasure Map" min="0" value="0"></td>
+                    <td>$600.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>PS5</td>
+                    <td><input type="number" name="PS5" min="0" value="0"></td>
+                    <td>$450.00</td>
+                    <td>$550.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ruby</td>
+                    <td><input type="number" name="Ruby" min="0" value="0"></td>
+                    <td>$285.00</td>
+                    <td>$350.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ruby Earrings</td>
+                    <td><input type="number" name="Ruby Earrings" min="0" value="0"></td>
+                    <td>$595.00</td>
+                    <td>$700.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ruby Necklace</td>
+                    <td><input type="number" name="Ruby Necklace" min="0" value="0"></td>
+                    <td>$850.00</td>
+                    <td>$1,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ruby Ring</td>
+                    <td><input type="number" name="Ruby Ring" min="0" value="0"></td>
+                    <td>$595.00</td>
+                    <td>$700.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Ruby Wolf Earrings</td>
+                    <td><input type="number" name="Ruby Wolf Earrings" min="0" value="0"></td>
+                    <td>$1,360.00</td>
+                    <td>$1,600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Samsung S10</td>
+                    <td><input type="number" name="Samsung S10" min="0" value="0"></td>
+                    <td>$450.00</td>
+                    <td>$550.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Sapphire</td>
+                    <td><input type="number" name="Sapphire" min="0" value="0"></td>
+                    <td>$255.00</td>
+                    <td>$300.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Sapphire Earrings</td>
+                    <td><input type="number" name="Sapphire Earrings" min="0" value="0"></td>
+                    <td>$510.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Sapphire Necklace</td>
+                    <td><input type="number" name="Sapphire Necklace" min="0" value="0"></td>
+                    <td>$1,025.00</td>
+                    <td>$1,235.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Sapphire Ring</td>
+                    <td><input type="number" name="Sapphire Ring" min="0" value="0"></td>
+                    <td>$510.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Chain</td>
+                    <td><input type="number" name="Silver Chain" min="0" value="0"></td>
+                    <td>$700.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Diamond Earrings</td>
+                    <td><input type="number" name="Silver Diamond Earrings" min="0" value="0"></td>
+                    <td>$765.00</td>
+                    <td>$900.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Diamond Necklace</td>
+                    <td><input type="number" name="Silver Diamond Necklace" min="0" value="0"></td>
+                    <td>$1,700.00</td>
+                    <td>$2,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Earrings</td>
+                    <td><input type="number" name="Silver Earrings" min="0" value="0"></td>
+                    <td>$340.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Emerald Earrings</td>
+                    <td><input type="number" name="Silver Emerald Earrings" min="0" value="0"></td>
+                    <td>$680.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Emerald Necklace</td>
+                    <td><input type="number" name="Silver Emerald Necklace" min="0" value="0"></td>
+                    <td>$1,275.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Emerald Ring</td>
+                    <td><input type="number" name="Silver Emerald Ring" min="0" value="0"></td>
+                    <td>$680.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Ingot</td>
+                    <td><input type="number" name="Silver Ingot" min="0" value="0"></td>
+                    <td>$340.00</td>
+                    <td>$400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Ring</td>
+                    <td><input type="number" name="Silver Ring" min="0" value="0"></td>
+                    <td>$550.00</td>
+                    <td>$650.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Ruby Earrings</td>
+                    <td><input type="number" name="Silver Ruby Earrings" min="0" value="0"></td>
+                    <td>$595.00</td>
+                    <td>$700.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Ruby Necklace</td>
+                    <td><input type="number" name="Silver Ruby Necklace" min="0" value="0"></td>
+                    <td>$1,275.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Ruby Ring</td>
+                    <td><input type="number" name="Silver Ruby Ring" min="0" value="0"></td>
+                    <td>$600.00</td>
+                    <td>$700.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Sapphire Earrings</td>
+                    <td><input type="number" name="Silver Sapphire Earrings" min="0" value="0"></td>
+                    <td>$510.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Sapphire Necklace</td>
+                    <td><input type="number" name="Silver Sapphire Necklace" min="0" value="0"></td>
+                    <td>$1,275.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Silver Sapphire Ring</td>
+                    <td><input type="number" name="Silver Sapphire Ring" min="0" value="0"></td>
+                    <td>$510.00</td>
+                    <td>$600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Skull Ring</td>
+                    <td><input type="number" name="Skull Ring" min="0" value="0"></td>
+                    <td>$1,360.00</td>
+                    <td>$1,600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>SOA Egg</td>
+                    <td><input type="number" name="SOA Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Treasure Map</td>
+                    <td><input type="number" name="Treasure Map" min="0" value="0"></td>
+                    <td>$350.00</td>
+                    <td>$650.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Uncut Diamond</td>
+                    <td><input type="number" name="Uncut Diamond" min="0" value="0"></td>
+                    <td>$100.00</td>
+                    <td>$100.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Uncut Emerald</td>
+                    <td><input type="number" name="Uncut Emerald" min="0" value="0"></td>
+                    <td>$70.00</td>
+                    <td>$70.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Uncut Ruby</td>
+                    <td><input type="number" name="Uncut Ruby" min="0" value="0"></td>
+                    <td>$60.00</td>
+                    <td>$60.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Uncut Sapphire</td>
+                    <td><input type="number" name="Uncut Sapphire" min="0" value="0"></td>
+                    <td>$50.00</td>
+                    <td>$50.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Vagos Egg</td>
+                    <td><input type="number" name="Vagos Egg" min="0" value="0"></td>
+                    <td>$50,000.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Warehouse Key</td>
+                    <td><input type="number" name="Warehouse Key" min="0" value="0"></td>
+                    <td>$350.00</td>
+                    <td>$500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Yakuza Egg</td>
+                    <td><input type="number" name="Yakuza Egg" min="0" value="0"></td>
+                    <td>$46,750.00</td>
+                    <td>$55,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Perlemoen</td>
+                    <td><input type="number" name="Perlemoen" min="0" value="0"></td>
+                    <td>$750.00</td>
+                    <td>$1,000.00</td>
+                </tr>
+				
+				<tr>
+                    <td>Panther</td>
+                    <td><input type="number" name="Panther" min="0" value="0"></td>
+                    <td>$62,500.00</td>
+                    <td>$75,000.00</td>
+                </tr>
+				
+				<tr>
+                    <td>Xbox</td>
+                    <td><input type="number" name="Xbox" min="0" value="0"></td>
+                    <td>$450.00</td>
+                    <td>$550.00</td>
+                </tr>
+    
+    
+            
+                <tr>
+                    <td>Canary Diamonds</td>
+                    <td><input type="number" name="Canary Diamonds" min="0" value="0"></td>
+                    <td>$16,500.00</td>
+                    <td>$20,000.00</td>
+                </tr>
+
+                <tr>
+                    <td>Captain Skull</td>
+                    <td><input type="number" name="Captain Skull" min="0" value="0"></td>
+                    <td>$145,000.00</td>
+                    <td>$175,000.00</td>
+                </tr>
+
+            
+                <tr>
+                    <td>Presidential Kitty Art</td>
+                    <td><input type="number" name="Presidential Kitty Art" min="0" value="0"></td>
+                    <td>$9,000.00</td>
+                    <td>$11,500.00</td>
+                </tr>
+
+                <tr>
+                    <td>Obi Jesus Painting</td>
+                    <td><input type="number" name="Obi Jesus Painting" min="0" value="0"></td>
+                    <td>$9,000.00</td>
+                    <td>$11,500.00</td>
+                </tr>
+
+                <tr>
+                    <td>Fancy Kitty Art</td>
+                    <td><input type="number" name="Fancy Kitty Art" min="0" value="0"></td>
+                    <td>$9,000.00</td>
+                    <td>$11,500.00</td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Metal Detecting Tab -->
+    <div id="metal" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Buying Price</th>
+                    <th>Selling Price</th>
+                </tr>
+            </thead>
+            <tbody id="metalItems">
+
+                <tr>
+                    <td>M - Silver Dime</td>
+                    <td><input type="number" name="M - Silver Dime" min="0" value="0"></td>
+                    <td>$550.00</td>
+                    <td>$657.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Quarter</td>
+                    <td><input type="number" name="M - Quarter" min="0" value="0"></td>
+                    <td>$550.00</td>
+                    <td>$665.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Broken Junk</td>
+                    <td><input type="number" name="M - Broken Junk" min="0" value="0"></td>
+                    <td>$75.00</td>
+                    <td>$100.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Crushed Can</td>
+                    <td><input type="number" name="M - Crushed Can" min="0" value="0"></td>
+                    <td>$145.00</td>
+                    <td>$200.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Lighter</td>
+                    <td><input type="number" name="M - Lighter" min="0" value="0"></td>
+                    <td>$8.00</td>
+                    <td>$14.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Metal Can</td>
+                    <td><input type="number" name="M - Metal Can" min="0" value="0"></td>
+                    <td>$8.00</td>
+                    <td>$14.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Nails</td>
+                    <td><input type="number" name="M - Nails" min="0" value="0"></td>
+                    <td>$11.00</td>
+                    <td>$18.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Needle</td>
+                    <td><input type="number" name="M - Needle" min="0" value="0"></td>
+                    <td>$14.00</td>
+                    <td>$22.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Black Watch</td>
+                    <td><input type="number" name="M - Black Watch" min="0" value="0"></td>
+                    <td>$550.00</td>
+                    <td>$650.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Copper Nugget</td>
+                    <td><input type="number" name="M - Copper Nugget" min="0" value="0"></td>
+                    <td>$360.00</td>
+                    <td>$450.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Old Shotgun Shell</td>
+                    <td><input type="number" name="M - Old Shotgun Shell" min="0" value="0"></td>
+                    <td>$20.00</td>
+                    <td>$28.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Iron Nugget</td>
+                    <td><input type="number" name="M - Iron Nugget" min="0" value="0"></td>
+                    <td>$625.00</td>
+                    <td>$750.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Screwdriver</td>
+                    <td><input type="number" name="M - Rusty Screwdriver" min="0" value="0"></td>
+                    <td>$185.00</td>
+                    <td>$237.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Gold Ring</td>
+                    <td><input type="number" name="M - Gold Ring" min="0" value="0"></td>
+                    <td>$1,250.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Gold Nugget</td>
+                    <td><input type="number" name="M - Gold Nugget" min="0" value="0"></td>
+                    <td>$1,450.00</td>
+                    <td>$1,750.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - 1OZ Gold Bar</td>
+                    <td><input type="number" name="M - 1OZ Gold Bar" min="0" value="0"></td>
+                    <td>$1,550.00</td>
+                    <td>$1,849.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Diamond Ring</td>
+                    <td><input type="number" name="M - Diamond Ring" min="0" value="0"></td>
+                    <td>$1,200.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Diamond Necklace</td>
+                    <td><input type="number" name="M - Diamond Necklace" min="0" value="0"></td>
+                    <td>$1,250.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Diamond Earrings</td>
+                    <td><input type="number" name="M - Diamond Earrings" min="0" value="0"></td>
+                    <td>$1,250.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Spring</td>
+                    <td><input type="number" name="M - Rusty Spring" min="0" value="0"></td>
+                    <td>$189.00</td>
+                    <td>$256.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Screw</td>
+                    <td><input type="number" name="M - Rusty Screw" min="0" value="0"></td>
+                    <td>$200.00</td>
+                    <td>$280.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Paper Clip</td>
+                    <td><input type="number" name="M - Paper Clip" min="0" value="0"></td>
+                    <td>$15.00</td>
+                    <td>$28.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Relic Revolver</td>
+                    <td><input type="number" name="M - Relic Revolver" min="0" value="0"></td>
+                    <td>$650.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Silver Earrings</td>
+                    <td><input type="number" name="M - Silver Earrings" min="0" value="0"></td>
+                    <td>$800.00</td>
+                    <td>$1,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Nails</td>
+                    <td><input type="number" name="M - Rusty Nails" min="0" value="0"></td>
+                    <td>$50.00</td>
+                    <td>$90.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Silver Ring</td>
+                    <td><input type="number" name="M - Silver Ring" min="0" value="0"></td>
+                    <td>$800.00</td>
+                    <td>$1,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Pull Tab</td>
+                    <td><input type="number" name="M - Pull Tab" min="0" value="0"></td>
+                    <td>$20.00</td>
+                    <td>$38.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - 1OZ Silver Bar</td>
+                    <td><input type="number" name="M - 1OZ Silver Bar" min="0" value="0"></td>
+                    <td>$965.00</td>
+                    <td>$1,200.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Ancient Coin</td>
+                    <td><input type="number" name="M - Ancient Coin" min="0" value="0"></td>
+                    <td>$1,040.00</td>
+                    <td>$1,300.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Gold Dollar</td>
+                    <td><input type="number" name="M - Gold Dollar" min="0" value="0"></td>
+                    <td>$1,040.00</td>
+                    <td>$1,300.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Pliers</td>
+                    <td><input type="number" name="M - Rusty Pliers" min="0" value="0"></td>
+                    <td>$85.00</td>
+                    <td>$116.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Gold Earrings</td>
+                    <td><input type="number" name="M - Gold Earrings" min="0" value="0"></td>
+                    <td>$900.00</td>
+                    <td>$1,200.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Ring</td>
+                    <td><input type="number" name="M - Rusty Ring" min="0" value="0"></td>
+                    <td>$175.00</td>
+                    <td>$220.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Gold Necklace</td>
+                    <td><input type="number" name="M - Gold Necklace" min="0" value="0"></td>
+                    <td>$1,050.00</td>
+                    <td>$1,400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Ball</td>
+                    <td><input type="number" name="M - Rusty Ball" min="0" value="0"></td>
+                    <td>$30.00</td>
+                    <td>$47.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Wheat Penny</td>
+                    <td><input type="number" name="M - Wheat Penny" min="0" value="0"></td>
+                    <td>$230.00</td>
+                    <td>$283.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Onyx Relic</td>
+                    <td><input type="number" name="M - Onyx Relic" min="0" value="0"></td>
+                    <td>$850.00</td>
+                    <td>$1,200.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Iron Ball</td>
+                    <td><input type="number" name="M - Rusty Iron Ball" min="0" value="0"></td>
+                    <td>$30.00</td>
+                    <td>$57.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Junk</td>
+                    <td><input type="number" name="M - Rusty Junk" min="0" value="0"></td>
+                    <td>$40.00</td>
+                    <td>$75.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Ear Pod</td>
+                    <td><input type="number" name="M - Ear Pod" min="0" value="0"></td>
+                    <td>$585.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rusty Scissors</td>
+                    <td><input type="number" name="M - Rusty Scissors" min="0" value="0"></td>
+                    <td>$170.00</td>
+                    <td>$222.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Nickle</td>
+                    <td><input type="number" name="M - Nickle" min="0" value="0"></td>
+                    <td>$230.00</td>
+                    <td>$300.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Presidential Watch</td>
+                    <td><input type="number" name="M - Presidential Watch" min="0" value="0"></td>
+                    <td>$1,150.00</td>
+                    <td>$1,400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Broken Gold Chain</td>
+                    <td><input type="number" name="M - Broken Gold Chain" min="0" value="0"></td>
+                    <td>$550.00</td>
+                    <td>$800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Slate Tablet</td>
+                    <td><input type="number" name="M - Slate Tablet" min="0" value="0"></td>
+                    <td>$1,500.00</td>
+                    <td>$1,800.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Ancient Red Gem</td>
+                    <td><input type="number" name="M - Ancient Red Gem" min="0" value="0"></td>
+                    <td>$1,200.00</td>
+                    <td>$1,600.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Mythic Fossil</td>
+                    <td><input type="number" name="M - Mythic Fossil" min="0" value="0"></td>
+                    <td>$1,100.00</td>
+                    <td>$1,400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Rare Fossil</td>
+                    <td><input type="number" name="M - Rare Fossil" min="0" value="0"></td>
+                    <td>$1,250.00</td>
+                    <td>$1,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Time Capsule</td>
+                    <td><input type="number" name="M - Time Capsule" min="0" value="0"></td>
+                    <td>$2,250.00</td>
+                    <td>$2,700.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Fossil</td>
+                    <td><input type="number" name="M - Fossil" min="0" value="0"></td>
+                    <td>$1,000.00</td>
+                    <td>$1,350.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Decorated Pot</td>
+                    <td><input type="number" name="M - Decorated Pot" min="0" value="0"></td>
+                    <td>$2,050.00</td>
+                    <td>$2,400.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Relic</td>
+                    <td><input type="number" name="M - Relic" min="0" value="0"></td>
+                    <td>$985.00</td>
+                    <td>$1,250.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Pot</td>
+                    <td><input type="number" name="M - Pot" min="0" value="0"></td>
+                    <td>$850.00</td>
+                    <td>$1,150.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Skull</td>
+                    <td><input type="number" name="M - Skull" min="0" value="0"></td>
+                    <td>$750.00</td>
+                    <td>$1,050.00</td>
+                </tr>
+    
+                <tr>
+                    <td>M - Platinum Nugget</td>
+                    <td><input type="number" name="M - Platinum Nugget" min="0" value="0"></td>
+                    <td>$1,400.00</td>
+                    <td>$1,700.00</td>
+                </tr>
+    
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Heist Items Tab -->
+    <div id="heist" class="tab-content">
+        <table>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Buying Price</th>
+                    <th>Selling Price</th>
+                </tr>
+            </thead>
+            <tbody id="heistItems">
+    
+                <tr>
+                    <td>HEIST - Cutter</td>
+                    <td><input type="number" name="HEIST - Cutter" min="0" value="0"></td>
+                    <td>$15,000.00</td>
+                    <td>$25,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Drill</td>
+                    <td><input type="number" name="HEIST - Drill" min="0" value="0"></td>
+                    <td>$3,500.00</td>
+                    <td>$8,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Gatecrack</td>
+                    <td><input type="number" name="HEIST - Gatecrack" min="0" value="0"></td>
+                    <td>$4,500.00</td>
+                    <td>$8,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Big Drill</td>
+                    <td><input type="number" name="HEIST - Big Drill" min="0" value="0"></td>
+                    <td>$10,000.00</td>
+                    <td>$20,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Large Drill</td>
+                    <td><input type="number" name="HEIST - Large Drill" min="0" value="0"></td>
+                    <td>$10,000.00</td>
+                    <td>$15,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Bolt Cutter</td>
+                    <td><input type="number" name="HEIST - Bolt Cutter" min="0" value="0"></td>
+                    <td>$8,500.00</td>
+                    <td>$16,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Green Laptop</td>
+                    <td><input type="number" name="HEIST - Green Laptop" min="0" value="0"></td>
+                    <td>$10,000.00</td>
+                    <td>$25,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - C4 Bomb</td>
+                    <td><input type="number" name="HEIST - C4 Bomb" min="0" value="0"></td>
+                    <td>$75,000.00</td>
+                    <td>$130,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Software USB</td>
+                    <td><input type="number" name="HEIST - Software USB" min="0" value="0"></td>
+                    <td>$1,500.00</td>
+                    <td>$3,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - USB Pink</td>
+                    <td><input type="number" name="HEIST - USB Pink" min="0" value="0"></td>
+                    <td>$7,500.00</td>
+                    <td>$9,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Crowbar</td>
+                    <td><input type="number" name="HEIST - Crowbar" min="0" value="0"></td>
+                    <td>$2,500.00</td>
+                    <td>$6,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Blue Bag</td>
+                    <td><input type="number" name="HEIST - Blue Bag" min="0" value="0"></td>
+                    <td>$3,500.00</td>
+                    <td>$6,500.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Advanced Lockpick</td>
+                    <td><input type="number" name="HEIST - Advanced Lockpick" min="0" value="0"></td>
+                    <td>$1,000.00</td>
+                    <td>$4,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Gas Cutter</td>
+                    <td><input type="number" name="HEIST - Gas Cutter" min="0" value="0"></td>
+                    <td>$15,000.00</td>
+                    <td>$20,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Plasma Cutter</td>
+                    <td><input type="number" name="HEIST - Plasma Cutter" min="0" value="0"></td>
+                    <td>$7,500.00</td>
+                    <td>$15,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Hacking Device</td>
+                    <td><input type="number" name="HEIST - Hacking Device" min="0" value="0"></td>
+                    <td>$7,000.00</td>
+                    <td>$14,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - Thermite</td>
+                    <td><input type="number" name="HEIST - Thermite" min="0" value="0"></td>
+                    <td>$0.00</td>
+                    <td>$20,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>HEIST - PD Pass</td>
+                    <td><input type="number" name="HEIST - PD Pass" min="0" value="0"></td>
+                    <td>$0.00</td>
+                    <td>$10,000.00</td>
+                </tr>
+    
+                <tr>
+                    <td>Heist - Duct Tape</td>
+                    <td><input type="number" name="Heist - Duct Tape" min="0" value="0"></td>
+                    <td>$0.00</td>
+                    <td>$3,000.00</td>
+                </tr>
+             
+                <tr>
+                    <td>HEIST - Laptop</td>
+                    <td><input type="number" name="HEIST - Laptop" min="0" value="0"></td>
+                    <td>$10,000.00</td>
+                    <td>$30,000.00</td>
+                </tr>
+    
+            </tbody>
+        </table>
+        <button type="button" onclick="calculatePrices()">Calculate</button>
+    </form>
+    <div class="total" id="totalPrices">
+        Total Buying Price: $0 <br>
+        Total Selling Price: $0
+    </div>
+
+    <script>
+        function searchItems() {
+            var input, filter, table, tr, td, i, txtValue;
+            input = document.getElementById("searchBar");
+            filter = input.value.toUpperCase();
+            table = document.querySelector(".tab-content.active table tbody");
+            tr = table.getElementsByTagName("tr");
+
+            for (i = 0; i < tr.length; i++) {
+                td = tr[i].getElementsByTagName("td")[0];
+                if (td) {
+                    txtValue = td.textContent || td.innerText;
+                    if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }       
+            }
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(function(content) {
+                content.classList.remove('active');
+            });
+            document.getElementById(tab).classList.add('active');
+        }
+
+        function calculatePrices() {
+            var totalBuy = 0;
+            var totalSell = 0;
+
+            var rows = document.querySelectorAll("table tbody tr");
+            rows.forEach(function(row) {
+                var quantity = parseInt(row.querySelector("input").value) || 0;
+                var buyPrice = parseFloat(row.cells[2].innerText.replace(/[^0-9.-]+/g,""));
+                var sellPrice = parseFloat(row.cells[3].innerText.replace(/[^0-9.-]+/g,""));
+
+                totalBuy += buyPrice * quantity;
+                totalSell += sellPrice * quantity;
+            });
+
+            document.getElementById("totalPrices").innerHTML = 
+                "Total Buying Price: $" + totalBuy.toLocaleString() + "<br>" +
+                "Total Selling Price: $" + totalSell.toLocaleString();
+        }
+    </script>
+</body>
+</html>
+
+<script>
+function switchTab(id, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+}
+
+function calculatePrices() {
+    let totalBuy = 0;
+    let totalSell = 0;
+
+    document.querySelectorAll('tbody tr').forEach(row => {
+        let input = row.querySelector('input');
+        if (!input) return;
+
+        let qty = parseFloat(input.value) || 0;
+        let buy = parseFloat(row.children[2].innerText.replace(/[$,]/g, '')) || 0;
+        let sell = parseFloat(row.children[3].innerText.replace(/[$,]/g, '')) || 0;
+
+        totalBuy += qty * buy;
+        totalSell += qty * sell;
+    });
+
+    document.getElementById('totalPrices').innerHTML =
+        `Total Buying Price: $${totalBuy.toLocaleString()} <br>
+         Total Selling Price: $${totalSell.toLocaleString()}`;
+}
+
+function searchItems() {
+    let input = document.getElementById('searchBar').value.toLowerCase();
+    document.querySelectorAll('tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(input) ? '' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>
